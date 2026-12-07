@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexo · Panel SOA</title>
+  <link rel="stylesheet" href="/estilos.css" />
+</head>
+<body>
+  <!-- ============ BARRA LATERAL ============ -->
+  <aside class="lateral">
+    <div class="marca">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="12" cy="21" r="2"/><path d="M6 7l4 3M18 7l-4 3M12 15v4"/></svg>
+      </div>
+      <div>
+        <strong>Nexo</strong>
+        <span>Panel SOA</span>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#resumen" class="activo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Resumen
+      </a>
+      <a href="#mercado">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+        Mercado
+      </a>
+      <a href="#servicios">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01"/></svg>
+        Servicios
+      </a>
+      <a href="#arquitectura">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+        Arquitectura
+      </a>
+    </nav>
+
+    <div class="lateral-pie">
+      <div class="gateway-estado">
+        <span class="pulso"></span>
+        <div>
+          <strong>API Gateway</strong>
+          <span>localhost:3000</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ CONTENIDO ============ -->
+  <div class="principal">
+    <header class="superior">
+      <div>
+        <p class="migas">Panel / <span id="titulo-seccion">Resumen</span></p>
+        <h1>Panel de servicios externos</h1>
+      </div>
+      <form id="filtros" class="filtros">
+        <div class="campo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <input id="ciudad" value="Culiacán" placeholder="Buscar ciudad…" autocomplete="off" />
+        </div>
+        <div class="campo campo-select">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg>
+          <select id="base">
+            <option>USD</option><option>MXN</option><option>EUR</option><option>GBP</option><option>JPY</option><option>CAD</option>
+          </select>
+        </div>
+        <button type="submit" class="boton-primario">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+          Actualizar
+        </button>
+      </form>
+    </header>
+
+    <main>
+      <!-- KPIs -->
+      <section class="kpis" id="resumen">
+        <article class="kpi">
+          <span class="kpi-etiqueta">Servicios activos</span>
+          <strong id="kpi-servicios">–</strong>
+          <span class="kpi-nota" id="kpi-servicios-nota">Comprobando…</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi-etiqueta">Tiempo de orquestación</span>
+          <strong id="kpi-tiempo">–</strong>
+          <span class="kpi-nota">4 llamadas en paralelo</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi-etiqueta">Temperatura</span>
+          <strong id="kpi-temp">–</strong>
+          <span class="kpi-nota" id="kpi-temp-nota">–</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi-etiqueta" id="kpi-cambio-etiqueta">Tipo de cambio</span>
+          <strong id="kpi-cambio">–</strong>
+          <span class="kpi-nota" id="kpi-cambio-nota">–</span>
+        </article>
+      </section>
+
+      <!-- Clima + Divisas -->
+      <section class="rejilla">
+        <article class="tarjeta clima" id="tarjeta-clima">
+          <div class="clima-cabecera">
+            <div>
+              <span class="insignia-servicio">Servicio clima · :3001</span>
+              <h2 id="clima-ciudad">Cargando…</h2>
+              <p id="clima-region" class="tenue"></p>
+            </div>
+            <div id="clima-icono" class="clima-icono"></div>
+          </div>
+          <div class="clima-cuerpo">
+            <div class="clima-temp"><span id="clima-temp">–</span><sup>°C</sup></div>
+            <div>
+              <p id="clima-desc" class="clima-desc"></p>
+              <div class="clima-datos">
+                <span><small>Sensación</small><b id="clima-sens">–</b></span>
+                <span><small>Humedad</small><b id="clima-hum">–</b></span>
+                <span><small>Viento</small><b id="clima-viento">–</b></span>
+              </div>
+            </div>
+          </div>
+          <div class="pronostico" id="pronostico"></div>
+          <p class="error-tarjeta" hidden></p>
+        </article>
+
+        <article class="tarjeta" id="tarjeta-divisas">
+          <div class="tarjeta-cabecera">
+            <div>
+              <span class="insignia-servicio">Servicio divisas · :3002</span>
+              <h3>Tipos de cambio</h3>
+            </div>
+            <span class="fecha-chip" id="divisas-fecha">–</span>
+          </div>
+          <ul class="lista-tasas" id="lista-tasas"></ul>
+
+          <div class="convertidor">
+            <label>Convertir</label>
+            <div class="convertidor-fila">
+              <input type="number" id="conv-monto" value="100" min="0" step="any" />
+              <span id="conv-base">USD</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <select id="conv-destino"></select>
+            </div>
+            <p class="conv-resultado" id="conv-resultado">–</p>
+          </div>
+          <p class="error-tarjeta" hidden></p>
+        </article>
+      </section>
+
+      <!-- Gráfica + chiste -->
+      <section class="rejilla" id="mercado">
+        <article class="tarjeta" id="tarjeta-historial">
+          <div class="tarjeta-cabecera">
+            <div>
+              <span class="insignia-servicio">Servicio divisas · :3002</span>
+              <h3 id="historial-titulo">Historial 30 días</h3>
+            </div>
+            <div class="variacion" id="historial-variacion"></div>
+          </div>
+          <div class="grafica" id="grafica">
+            <svg id="grafica-svg" preserveAspectRatio="none"></svg>
+            <div class="grafica-tooltip" id="grafica-tooltip" hidden></div>
+          </div>
+          <div class="grafica-pie" id="grafica-pie"></div>
+          <p class="error-tarjeta" hidden></p>
+        </article>
+
+        <article class="tarjeta chiste" id="tarjeta-chiste">
+          <div class="tarjeta-cabecera">
+            <div>
+              <span class="insignia-servicio">Servicio chistes · :3003</span>
+              <h3>Pausa del día</h3>
+            </div>
+          </div>
+          <blockquote id="chiste-texto">Cargando…</blockquote>
+          <div class="chiste-pie">
+            <span class="tenue" id="chiste-fuente"></span>
+            <button type="button" class="boton-secundario" id="otro-chiste">Otro chiste</button>
+          </div>
+          <p class="error-tarjeta" hidden></p>
+        </article>
+      </section>
+
+      <!-- Servicios + registro -->
+      <section class="rejilla" id="servicios">
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <div>
+              <h3>Estado de los servicios</h3>
+              <p class="tenue">Cada servicio corre en su propio proceso y expone una ruta <code>/salud</code>.</p>
+            </div>
+            <button type="button" class="boton-secundario" id="revisar-estado">Revisar</button>
+          </div>
+          <table class="tabla">
+            <thead><tr><th>Servicio</th><th>Puerto</th><th>API externa</th><th>Latencia</th><th>Estado</th></tr></thead>
+            <tbody id="tabla-servicios"></tbody>
+          </table>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <div>
+              <h3>Registro de llamadas</h3>
+              <p class="tenue">Peticiones del navegador al gateway.</p>
+            </div>
+          </div>
+          <ul class="registro" id="registro"></ul>
+        </article>
+      </section>
+
+      <!-- Arquitectura -->
+      <section class="tarjeta arquitectura" id="arquitectura">
+        <div class="tarjeta-cabecera">
+          <div>
+            <h3>Arquitectura orientada a servicios</h3>
+            <p class="tenue">El navegador solo conoce al gateway; el gateway orquesta servicios que envuelven APIs externas.</p>
+          </div>
+        </div>
+        <div class="diagrama">
+          <div class="nodo nodo-cliente"><small>Cliente</small><b>Navegador</b><span>HTML + JS</span></div>
+          <div class="flecha"></div>
+          <div class="nodo nodo-gateway"><small>Orquestador</small><b>API Gateway</b><span>:3000</span></div>
+          <div class="flecha"></div>
+          <div class="columna-nodos" id="diagrama-servicios"></div>
+          <div class="flecha"></div>
+          <div class="columna-nodos">
+            <div class="nodo nodo-externo"><b>Open-Meteo</b><span>open-meteo.com</span></div>
+            <div class="nodo nodo-externo"><b>Frankfurter</b><span>frankfurter.app</span></div>
+            <div class="nodo nodo-externo"><b>JokeAPI</b><span>jokeapi.dev</span></div>
+          </div>
+        </div>
+        <div class="principios">
+          <div><b>Servicios autónomos</b><p>Cada uno corre por separado y puede caer sin tumbar a los demás.</p></div>
+          <div><b>Contratos estándar</b><p>Todos hablan HTTP + JSON con rutas bien definidas.</p></div>
+          <div><b>Orquestación</b><p>El gateway combina varias respuestas en una sola llamada.</p></div>
+          <div><b>Abstracción</b><p>El cliente no sabe qué API externa hay detrás de cada servicio.</p></div>
+        </div>
+      </section>
+
+      <footer class="pie">Nexo · Proyecto de demostración SOA · Datos: Open-Meteo, Frankfurter (BCE), JokeAPI</footer>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
