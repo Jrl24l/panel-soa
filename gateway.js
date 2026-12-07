@@ -6,7 +6,8 @@ const fs = require("fs");
 const path = require("path");
 const { responderJSON } = require("./servicios/comun");
 
-const PUERTO = 3000;
+// En el hosting (Render) el puerto lo asigna la plataforma; en local es 3000
+const PUERTO = Number(process.env.PORT) || 3000;
 
 // Registro de servicios: el gateway solo conoce su dirección y su contrato
 const SERVICIOS = {

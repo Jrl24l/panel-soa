@@ -2,6 +2,9 @@
   "name": "panel-soa",
   "version": "1.0.0",
   "description": "Panel con servicios externos usando Arquitectura Orientada a Servicios (SOA)",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "node iniciar.js"
   }

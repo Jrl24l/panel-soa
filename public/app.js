@@ -393,3 +393,6 @@ window.addEventListener("resize", dibujarGrafica);
 
 $("registro").innerHTML = '<li class="registro-vacio">Sin llamadas todavía.</li>';
 cargarPanel();
+
+// Mostrar el host real del gateway (localhost o el dominio publicado)
+$("gateway-host").textContent = location.host;
