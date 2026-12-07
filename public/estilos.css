@@ -180,7 +180,7 @@ main { padding: 26px 32px 40px; display: flex; flex-direction: column; gap: 20px
 .clima-datos small { display: block; color: rgba(255,255,255,.7); font-size: 12px; }
 .clima-datos b { font-size: 15px; }
 .pronostico {
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 8px;
   border-top: 1px solid rgba(255,255,255,.18); padding-top: 16px; margin-top: auto;
 }
 .dia {
